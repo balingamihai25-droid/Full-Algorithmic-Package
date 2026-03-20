@@ -1,0 +1,41 @@
+#include <bits/stdc++.h>
+using namespace std;
+//aranjamente 
+const int MAXN = 10000;
+int n, k;
+vector<int> vec, sol;
+bitset <MAXN> f;
+void afisare() {
+    for (auto x : sol) {
+        cout << x << " ";
+    }
+    cout << endl;
+}
+void backtrack(int x) {
+    int aux;
+    if (sol.size() == k) {
+        afisare();
+    }
+    else {
+        if (sol.size()==0) {
+            aux = 0;
+        }
+        else {
+            aux = sol.back();
+        }
+        for (int i = aux + 1; i <=n; i++) {
+            if (f[i]==0) {
+                sol.push_back(i);
+                backtrack(i + 1);
+                f[i] = 1;
+                sol.pop_back();
+                f[i] = 0;
+            }
+            else continue;
+        }
+    }
+}
+int main() {
+    cin >> n >> k;
+    backtrack(0);
+}
